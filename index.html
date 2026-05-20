@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Morrow Cafe | Coffee, Plates, Wine & Cocktails</title>
+    <meta
+      name="description"
+      content="Morrow Cafe is an all-day food and beverage cafe for coffee, pastries, light plates, natural wine, and quiet cocktails."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div class="loader" aria-hidden="true">
+      <div class="loader__mark">M</div>
+      <div class="loader__text">warm the room</div>
+    </div>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="page-grain" aria-hidden="true"></div>
+
+    <header class="site-header" data-invert="false">
+      <a class="brand magnetic" href="#top" aria-label="Morrow home">
+        <span>Morrow</span>
+      </a>
+      <p class="local-time">Local time at Morrow: <span id="local-time">--:--</span></p>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="magnetic" href="#menu">( menu )</a>
+        <a class="magnetic" href="#visit">( visit )</a>
+        <a class="magnetic" href="#reserve">( reserve )</a>
+      </nav>
+      <button class="menu-toggle magnetic" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <div class="nav-panel" aria-hidden="true">
+      <a href="#story">story</a>
+      <a href="#menu">all day menu</a>
+      <a href="#rituals">rituals</a>
+      <a href="#visit">find us</a>
+    </div>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <canvas id="morrow-scene" aria-hidden="true"></canvas>
+        <div class="hero__backdrop" aria-hidden="true"></div>
+        <div class="hero__media">
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=85"
+            alt="Coffee being served at a warm cafe counter"
+          />
+          <div class="hero__script" aria-hidden="true">morrow</div>
+        </div>
+        <div class="hero__content">
+          <p class="eyebrow">coffee / pastries / lunch / wine / cocktails</p>
+          <h1 id="hero-title">A cafe that changes tempo with the day.</h1>
+          <p>
+            Espresso and butter in the morning. Seasonal plates through the afternoon.
+            Low-intervention wines, aperitifs, and gentle noise when the room turns amber.
+          </p>
+          <div class="hero__actions">
+            <a class="button magnetic" href="#reserve">Reserve a table</a>
+            <a class="text-link magnetic" href="#menu">View the day</a>
+          </div>
+        </div>
+        <div class="hero__rail" aria-hidden="true">
+          <span>morning</span>
+          <span>midday</span>
+          <span>evening</span>
+        </div>
+      </section>
+
+      <section class="intro" id="story" aria-label="Morrow story">
+        <p class="intro__kicker">Open from 8:00</p>
+        <p class="intro__copy reveal">
+          Morrow is built for ordinary rituals that feel cared for: the first cup before work,
+          a plate shared across the table, a glass that turns a short visit into a longer one.
+        </p>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee__track">
+            <span>fresh pastry</span>
+            <span>washed espresso</span>
+            <span>market plates</span>
+            <span>cellar picks</span>
+            <span>botanical spritz</span>
+            <span>fresh pastry</span>
+            <span>washed espresso</span>
+            <span>market plates</span>
+            <span>cellar picks</span>
+            <span>botanical spritz</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="service-map" id="menu" aria-labelledby="menu-title">
+        <aside class="service-map__sticky">
+          <p class="section-label">The day at Morrow</p>
+          <h2 id="menu-title">One room, several appetites.</h2>
+          <p>
+            Menus are tuned by the clock. Hover a service, or keep scrolling, and the room
+            changes around it.
+          </p>
+          <a class="text-link magnetic" href="#reserve">Book for tonight</a>
+        </aside>
+
+        <div class="service-list">
+          <article class="service-card reveal" data-tone="#ebe5d8" data-section="morning">
+            <img
+              src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=1200&q=85"
+              alt="Iced coffee on a counter"
+            />
+            <div>
+              <span>from 8:00</span>
+              <h3>Coffee</h3>
+              <p>
+                Sweet espresso, careful filter brews, and milk drinks made for lingering at
+                the counter before the city fully wakes.
+              </p>
+              <a href="#coffee" class="micro-link magnetic">view coffee</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-tone="#f3d8b7" data-section="morning">
+            <img
+              src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=85"
+              alt="Fresh pastries and bread"
+            />
+            <div>
+              <span>from 8:00</span>
+              <h3>Pastries</h3>
+              <p>
+                Laminated dough, seasonal fruit, and small daily bakes that sit happily beside
+                a second coffee.
+              </p>
+              <a href="#pastries" class="micro-link magnetic">view pastries</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-tone="#d7dfc1" data-section="midday">
+            <img
+              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1200&q=85"
+              alt="Colorful seasonal lunch plate"
+            />
+            <div>
+              <span>from 12:00</span>
+              <h3>Light Lunch</h3>
+              <p>
+                Bright salads, grilled sandwiches, market soups, and plates that keep the
+                afternoon light without feeling slight.
+              </p>
+              <a href="#lunch" class="micro-link magnetic">view lunch</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-tone="#c7d7d5" data-section="afternoon">
+            <img
+              src="https://images.unsplash.com/photo-1528712306091-ed0763094c98?auto=format&fit=crop&w=1200&q=85"
+              alt="Small plates and snacks on a cafe table"
+            />
+            <div>
+              <span>from 16:00</span>
+              <h3>Snacks</h3>
+              <p>
+                Olives, anchovy toast, cheeses, pickles, and things meant to be passed across
+                the table without ceremony.
+              </p>
+              <a href="#snacks" class="micro-link magnetic">view snacks</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-tone="#e7c7c0" data-section="evening">
+            <img
+              src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1200&q=85"
+              alt="Natural wine bottles lined on a shelf"
+            />
+            <div>
+              <span>served all day</span>
+              <h3>Wine</h3>
+              <p>
+                Small producers, crisp whites, chilled reds, and bottles picked for conversation
+                rather than performance.
+              </p>
+              <a href="#wine" class="micro-link magnetic">view wine</a>
+            </div>
+          </article>
+
+          <article class="service-card reveal" data-tone="#e1caae" data-section="evening">
+            <img
+              src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=85"
+              alt="Citrus cocktail with ice"
+            />
+            <div>
+              <span>from 17:00</span>
+              <h3>Cocktails</h3>
+              <p>
+                Botanical, low-waste drinks built from citrus, herbs, coffee, and house
+                infusions that never shout over the table.
+              </p>
+              <a href="#cocktails" class="micro-link magnetic">view drinks</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="showcase" aria-label="House specials">
+        <div class="showcase__header">
+          <p class="section-label">House notes</p>
+          <h2>Three reasons to stay after the first cup.</h2>
+        </div>
+        <div class="showcase__grid">
+          <article class="showcase-item reveal">
+            <span>01</span>
+            <h3>Counter seats</h3>
+            <p>Watch the coffee, pastry, and bar stations move through one shared rhythm.</p>
+          </article>
+          <article class="showcase-item reveal">
+            <span>02</span>
+            <h3>Seasonal shelf</h3>
+            <p>Retail beans, house preserves, drinking chocolate, and bottles from friends.</p>
+          </article>
+          <article class="showcase-item reveal">
+            <span>03</span>
+            <h3>Late glow</h3>
+            <p>Lights lower at five, the playlist loosens, and the snack menu takes the lead.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="rituals" id="rituals" aria-label="Daily rituals">
+        <div class="rituals__media">
+          <img
+            src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1500&q=85"
+            alt="A relaxed cafe interior with wooden tables"
+          />
+        </div>
+        <div class="rituals__copy reveal">
+          <p class="section-label">Morning to night</p>
+          <h2>Designed for the shift between quiet and social.</h2>
+          <div class="timeline">
+            <div>
+              <span>08:00</span>
+              <p>Doors open, pastry trays land, filter coffee starts soft.</p>
+            </div>
+            <div>
+              <span>12:00</span>
+              <p>Lunch plates, corner meetings, quick returns to the street.</p>
+            </div>
+            <div>
+              <span>17:00</span>
+              <p>Snack boards, bottle pulls, cocktails with a clean edge.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="reserve" id="reserve" aria-labelledby="reserve-title">
+        <div>
+          <p class="section-label">Reservations</p>
+          <h2 id="reserve-title">Save a table under the soft lights.</h2>
+        </div>
+        <form class="reserve-form" aria-label="Reservation form">
+          <label>
+            Name
+            <input type="text" name="name" autocomplete="name" placeholder="Your name" />
+          </label>
+          <label>
+            Date
+            <input type="date" name="date" />
+          </label>
+          <label>
+            Time
+            <select name="time">
+              <option>08:30</option>
+              <option>12:30</option>
+              <option>17:30</option>
+              <option>19:00</option>
+            </select>
+          </label>
+          <label>
+            Guests
+            <input type="number" name="guests" min="1" max="8" value="2" />
+          </label>
+          <button class="button magnetic" type="submit">Request table</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer" id="visit">
+      <div>
+        <a class="brand" href="#top">Morrow</a>
+        <p>27 Market Lane, Singapore</p>
+      </div>
+      <div>
+        <p>hello@morrow.cafe</p>
+        <p>+65 8123 0486</p>
+      </div>
+      <div>
+        <a class="magnetic" href="#top">( back up )</a>
+      </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
